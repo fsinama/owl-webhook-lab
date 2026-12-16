@@ -1,0 +1,52 @@
+{
+  "name": "owl-webhook-lab",
+  "version": "0.1.0",
+  "description": "Local server to capture, inspect, replay, and HMAC-sign webhooks for Stripe and payment workflows.",
+  "license": "MIT",
+  "author": "Florian Sinama",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fsinama/owl-webhook-lab.git"
+  },
+  "keywords": [
+    "webhook",
+    "stripe",
+    "hmac",
+    "replay",
+    "testing",
+    "cli"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "owl-webhook-lab": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "lint": "biome check . && tsc -p tsconfig.json",
+    "format": "biome check --write .",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.0.2"
+  }
+}
