@@ -99,7 +99,7 @@ Exit codes: `0` success, `1` the target refused or did not answer, or a signatur
 | `standard` | `webhook-id`, `webhook-timestamp`, `webhook-signature: v1,<base64>` | `<id>.<time>.<body>`, base64 key with optional `whsec_` prefix |
 | `hmac` | `--sign-header` (default `X-Signature`), `--sign-prefix`, `--sign-encoding hex\|base64` | body |
 
-All use HMAC-SHA256. `standard` is the [Standard Webhooks](https://www.standardwebhooks.com/) specification; the `svix-` header names are accepted when verifying. Timestamps older or newer than 300 seconds are refused while capturing, as the providers' own libraries do. The tests check the GitHub, Slack and Standard Webhooks schemes against the examples published in their documentation.
+All use HMAC-SHA256. `standard` is the [Standard Webhooks](https://www.standardwebhooks.com/) specification; the `svix-` header names are accepted when verifying. While capturing, a signature whose timestamp is more than 300 seconds away is marked invalid, as the providers' own libraries would refuse it; the request is stored all the same. The tests check the GitHub, Slack and Standard Webhooks schemes against the examples published in their documentation.
 
 ### Forwarding
 
